@@ -1,6 +1,7 @@
 #include <iostream>
 #include <sstream>
 #include <ostream>
+#include <math.h>
 using namespace std;
 
 
@@ -13,6 +14,7 @@ double add(double num1, double num2);
 double subtract(double num1, double num2);
 double multiply(double num1, double num2);
 double division(double num1, double num2);
+double radikal(double num1);
 
 int main() {
     double number1;
@@ -20,7 +22,7 @@ int main() {
     char option;
 
     number1 = doubleValidation("Enter number1: ");
-    number2 = doubleValidation("Enter number2: ");
+    number2 = doubleValidation("Enter number2(This option does not affect the radical): ");
 
     calculator(option, number1, number2);
 
@@ -48,7 +50,8 @@ void calculator(char option, double number1, double number2) {
             "(-) - Subtract" << "\n" <<
             "(*) - Multiply" << "\n" <<
             "(/) - Division" << "\n" <<
-            "(q) - quite " << "\n";
+            "(q) - quite " << "\n"
+            "(r) - radikal " << "\n";
 
     while (isInLoop) {
         cout << "> ";
@@ -73,6 +76,10 @@ void calculator(char option, double number1, double number2) {
             case 'q':
                 isInLoop = false;
                 cout << "Thanks, bye!\n";
+                break;
+                case 'r':
+                cout << "Result: ";
+                cout << radikal(number1) << "\n";
                 break;
             default:
                 cout << "Invalid option!\n";
@@ -120,4 +127,9 @@ double division(double num1, double num2) {
     }
 
     return num1 / num2;
+}
+
+double radikal(double num1)
+{
+    return sqrt(num1);
 }
